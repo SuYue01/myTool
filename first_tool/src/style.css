@@ -1,0 +1,242 @@
+:root {
+  --ink: #2e2a26;
+  --muted: #5d564e;
+  --muted-light: #7a7167;
+  --paper: #fffdf6;
+  --paper-strong: #f8eed2;
+  --sky: #d9ecff;
+  --mint: #dcf3db;
+  --lemon: #fff1ae;
+  --peach: #ffd8c4;
+  --rose: #f8dbe8;
+  --shadow-card: 6px 6px 0 rgba(46, 42, 38, 0.18);
+  --font-display: 'Marker Felt', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+  --font-body:
+    'Trebuchet MS', 'Avenir Next', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    sans-serif;
+  --el-color-primary: #ef8d59;
+  --el-border-radius-base: 18px;
+  --el-font-size-base: 15px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at top left, rgba(255, 241, 174, 0.4), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(217, 236, 255, 0.45), transparent 34%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(46, 42, 38, 0.06),
+      rgba(46, 42, 38, 0.06) 1px,
+      transparent 1px,
+      transparent 24px
+    ),
+    linear-gradient(180deg, #fffcf3, #f8efd8);
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font: 16px/1.45 var(--font-body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  color: var(--ink);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+.page-stack {
+  display: grid;
+  gap: 18px;
+  animation: rise-in 0.45s ease both;
+}
+
+.section-panel {
+  padding: 18px;
+  border: 3px solid var(--ink);
+  border-radius: 26px;
+  background: rgba(255, 253, 246, 0.82);
+  box-shadow: var(--shadow-card);
+}
+
+.page-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.page-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:focus-visible {
+  outline: 3px solid #ef8d59;
+  outline-offset: 3px;
+}
+
+.el-button {
+  border-width: 2px !important;
+  border-color: var(--ink) !important;
+  border-radius: 18px !important;
+  box-shadow: 3px 3px 0 rgba(46, 42, 38, 0.18);
+  font-weight: 800 !important;
+}
+
+.el-button:hover {
+  transform: translate(-1px, -1px);
+}
+
+.el-button.is-link {
+  border-color: transparent !important;
+  box-shadow: none;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner,
+.el-date-editor.el-input__wrapper {
+  border: 2px solid var(--ink) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus,
+.el-date-editor.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 3px rgba(239, 141, 89, 0.18) !important;
+}
+
+.el-textarea__inner {
+  min-height: 120px !important;
+}
+
+.el-radio-button__inner {
+  border-width: 2px !important;
+  border-color: var(--ink) !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+.el-radio-button:first-child .el-radio-button__inner,
+.el-radio-button:last-child .el-radio-button__inner {
+  border-radius: 16px !important;
+}
+
+.el-dialog,
+.el-drawer {
+  border: 3px solid var(--ink);
+  border-radius: 26px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.el-dialog__body,
+.el-drawer__body {
+  padding-top: 16px !important;
+}
+
+.el-form-item__label {
+  color: var(--ink) !important;
+  font-weight: 800 !important;
+}
+
+.el-table {
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.el-table th.el-table__cell {
+  background: rgba(255, 241, 174, 0.5) !important;
+}
+
+.el-table td.el-table__cell,
+.el-table th.el-table__cell {
+  border-bottom: 1px dashed rgba(46, 42, 38, 0.2) !important;
+}
+
+.el-badge__content {
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(46, 42, 38, 0.14);
+}
+
+@media (max-width: 1200px) {
+  .stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .page-grid--two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+}

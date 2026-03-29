@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  passwordHash  String         @map("password_hash")
+  displayName   String?        @map("display_name")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  records       JobRecord[]
+  reminderReads ReminderRead[]
+
+  @@map("users")
+}
+
+model JobRecord {
+  id                  String   @id @default(cuid())
+  userId              String   @map("user_id")
+  companyName         String   @map("company_name")
+  recruitType         String   @map("recruit_type")
+  position            String
+  applyDate           String   @map("apply_date")
+  assessmentDate      String   @default("") @map("assessment_date")
+  writtenTestDate     String   @default("") @map("written_test_date")
+  firstInterviewDate  String   @default("") @map("first_interview_date")
+  secondInterviewDate String   @default("") @map("second_interview_date")
+  thirdInterviewDate  String   @default("") @map("third_interview_date")
+  hrInterviewDate     String   @default("") @map("hr_interview_date")
+  resultDate          String   @default("") @map("result_date")
+  status              String
+  referralName        String   @default("") @map("referral_name")
+  applyLink           String   @default("") @map("apply_link")
+  deadlineDate        String   @default("") @map("deadline_date")
+  nextFollowUpDate    String   @default("") @map("next_follow_up_date")
+  notes               String   @default("")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+  @@index([userId, status])
+  @@index([userId, recruitType])
+  @@index([userId, nextFollowUpDate])
+  @@map("job_records")
+}
+
+model ReminderRead {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  reminderId String   @map("reminder_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, reminderId])
+  @@index([userId])
+  @@map("reminder_reads")
+}
+
